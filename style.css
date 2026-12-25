@@ -1,0 +1,338 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px;
+}
+
+.invitation {
+    position: relative;
+    width: 450px;
+    height: 700px;
+    max-width: 100%;
+    overflow: hidden;
+    background: #090806;
+    border: 1px solid #c9a34e;
+    color: #f4dfaa;
+    text-align: center;
+}
+
+/* Fon videosi */
+
+.bg-video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 1;
+}
+
+/* Oltin gullar */
+
+.flower {
+    position: absolute;
+    z-index: 5;
+    color: #d9b45f;
+    font-size: 75px;
+    text-shadow: 0 0 15px #d9b45f;
+}
+
+.top-left {
+    top: 0;
+    left: 0;
+}
+
+.top-right {
+    top: 0;
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.bottom-left {
+    bottom: 0;
+    left: 0;
+    transform: scaleY(-1);
+}
+
+.bottom-right {
+    bottom: 0;
+    right: 0;
+    transform: rotate(180deg);
+}
+
+/* Bezaklar */
+
+.ornament {
+    position: absolute;
+    z-index: 5;
+    width: 100%;
+    color: #d9b45f;
+    font-size: 30px;
+    letter-spacing: 8px;
+}
+
+.top {
+    top: 90px;
+}
+
+.bottom {
+    bottom: 90px;
+}
+
+/* Animatsiya sahnalari */
+
+.scene {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 5%;
+    width: 90%;
+    transform: translateY(-50%);
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 1-bosqich */
+
+.intro {
+    animation: showIntro 4s ease forwards;
+}
+
+.initials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    font-family: Times New Roman, serif;
+    font-size: 90px;
+    color: #fff0c8;
+}
+
+.initials i {
+    color: #d9b45f;
+    font-size: 45px;
+}
+
+.intro p {
+    margin-top: 35px;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 4px;
+    font-size: 16px;
+}
+
+/* 2-bosqich */
+
+.dua {
+    animation: showDua 4s ease 4s forwards;
+}
+
+.dua h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #e8ce91;
+    font-size: 23px;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+/* 3-bosqich */
+
+.names {
+    animation: showNames 3.5s ease 8s forwards;
+}
+
+.names h1 {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 400;
+    letter-spacing: 4px;
+}
+
+.names b {
+    color: #d9b45f;
+    font-size: 35px;
+}
+
+/* 4-bosqich */
+
+.details {
+    animation: showDetails 8s ease 11.5s forwards;
+}
+
+.text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.details h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    margin: 20px 0;
+    font-weight: 400;
+}
+
+.date {
+    border: 1px solid #d9b45f;
+    padding: 10px;
+    font-size: 19px;
+    letter-spacing: 3px;
+}
+
+.time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    margin: 10px;
+}
+
+.place {
+    border: 1px solid #d9b45f;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.place strong {
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+.place span {
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.address {
+    font-size: 13px;
+    margin: 18px 0;
+}
+
+.closing {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Qayta ko'rish */
+
+#replay {
+    position: absolute;
+    z-index: 6;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #171108;
+    color: #e8ce91;
+    border: 1px solid #d9b45f;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+/* Harakatlar */
+
+@keyframes showIntro {
+    0% {
+        opacity: 0;
+        visibility: visible;
+        transform: translateY(-35%);
+    }
+    20%, 75% {
+        opacity: 1;
+        transform: translateY(-50%);
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-65%);}
+}
+
+@keyframes showDua {
+    0% {
+        opacity: 0;
+        visibility: visible;
+        transform: translateY(-35%);
+    }
+    20%, 75% {
+        opacity: 1;
+        transform: translateY(-50%);
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-65%);
+    }
+}
+
+@keyframes showNames {
+    0% {
+        opacity: 0;
+        visibility: visible;
+        transform: translateY(-30%) scale(.8);
+    }
+    25%, 75% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-60%) scale(1.1);
+    }
+}
+
+@keyframes showDetails {
+    0% {
+        opacity: 0;
+        visibility: visible;
+        transform: translateY(-40%);
+    }
+    15% {
+        opacity: 1;
+        transform: translateY(-50%);
+    }
+    100% {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(-50%);
+    }
+}
+
+/* Telefon ekranlari */
+
+@media (max-width: 380px) {
+    .invitation {
+        height: 90vh;
+    }
+
+    .names h1 {
+        font-size: 43px;
+    }
+
+    .details {
+        transform: translateY(-50%) scale(.85);
+    }
+
+    .flower {
+        font-size: 55px;
+    }
+}
